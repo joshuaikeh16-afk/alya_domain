@@ -1,0 +1,1005 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>_ØALYA's EMPIRE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080f;
+  --bg2:#0e1020;
+  --glass:rgba(255,255,255,0.045);
+  --glass2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.15);
+  --accent:#a78bfa;
+  --accent2:#7c3aed;
+  --green:#22c55e;
+  --red:#ef4444;
+  --gold:#f59e0b;
+  --text:#f0eeff;
+  --muted:rgba(240,238,255,0.45);
+  --wa:#25D366;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.1;pointer-events:none;z-index:0}
+.b1{width:600px;height:600px;background:#7c3aed;top:-200px;left:-150px}
+.b2{width:400px;height:400px;background:#4338ca;bottom:0;right:-100px}
+.b3{width:300px;height:300px;background:#a78bfa;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* ── PAGES ── */
+.page{display:none;position:relative;z-index:1;min-height:100vh}
+.page.active{display:block}
+
+/* ── LOGIN ── */
+#login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1.5rem}
+.login-box{background:var(--glass);border:0.5px solid var(--border2);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-radius:24px;padding:2.5rem 2rem;width:100%;max-width:380px;text-align:center}
+.login-crown{font-size:2.5rem;margin-bottom:1rem;display:block}
+.login-box h1{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:.25rem}
+.login-box p{color:var(--muted);font-size:.85rem;margin-bottom:2rem}
+.login-box input{width:100%;background:rgba(255,255,255,0.05);border:0.5px solid var(--border2);border-radius:12px;padding:12px 16px;color:var(--text);font-size:.95rem;font-family:'Inter',sans-serif;outline:none;margin-bottom:.75rem;transition:border-color .2s}
+.login-box input:focus{border-color:var(--accent)}
+.login-box input::placeholder{color:var(--muted)}
+.btn{width:100%;padding:12px;border-radius:12px;border:none;background:var(--accent2);color:#fff;font-size:.95rem;font-weight:500;cursor:pointer;transition:background .2s,transform .15s;font-family:'Inter',sans-serif}
+.btn:hover{background:#6d28d9;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-outline{background:transparent;border:0.5px solid var(--border2);color:var(--text)}
+.btn-outline:hover{background:var(--glass2);transform:translateY(-1px)}
+.login-err{color:#f87171;font-size:.8rem;margin-top:.5rem;display:none}
+.name-step{display:none}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(7,8,15,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:0.5px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:var(--accent)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-pts{font-size:.8rem;color:var(--muted)}
+.nav-pts span{color:var(--gold);font-weight:600}
+.nav-logout{font-size:.8rem;color:var(--muted);cursor:pointer;text-decoration:underline}
+.nav-tabs{display:flex;gap:.25rem}
+.tab-btn{background:transparent;border:none;color:var(--muted);font-size:.82rem;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s,color .15s}
+.tab-btn.active,.tab-btn:hover{background:var(--glass2);color:var(--text)}
+
+/* ── CONTENT ── */
+.content{padding:1.5rem;max-width:900px;margin:0 auto}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--glass);border:0.5px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:16px;padding:1.25rem}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:1.25rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1.25rem}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem}
+.stat-card{background:var(--glass2);border-radius:12px;padding:1rem;text-align:center}
+.stat-val{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--accent)}
+.stat-lbl{font-size:.72rem;color:var(--muted);margin-top:2px}
+
+/* ── GAMES GRID ── */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem}
+.game-card{background:var(--glass);border:0.5px solid var(--border);border-radius:16px;padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:background .2s,border-color .2s,transform .18s;position:relative;overflow:hidden}
+.game-card::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 60%);pointer-events:none}
+.game-card:hover{background:var(--glass2);border-color:rgba(167,139,250,0.35);transform:translateY(-3px)}
+.game-icon{font-size:2rem;margin-bottom:.5rem}
+.game-name{font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+.game-pts{font-size:.75rem;color:var(--green)}
+
+/* ── MINESWEEPER ── */
+#minesweeper-modal,#coinflip-modal,#wordguess-modal,#dice-modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem}
+#minesweeper-modal.open,#coinflip-modal.open,#wordguess-modal.open,#dice-modal.open{display:flex}
+.modal-box{background:#0e1020;border:0.5px solid var(--border2);border-radius:20px;padding:1.5rem;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.modal-box h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.modal-close{cursor:pointer;color:var(--muted);font-size:1.2rem;background:none;border:none;color:var(--muted);font-size:1.1rem;padding:2px 8px;border-radius:6px}
+.modal-close:hover{color:var(--text);background:var(--glass2)}
+
+/* mine grid */
+.mine-setup{display:flex;gap:.75rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+.mine-setup label{font-size:.82rem;color:var(--muted)}
+.mine-setup input{width:70px;background:var(--glass2);border:0.5px solid var(--border2);border-radius:8px;padding:6px 10px;color:var(--text);font-size:.9rem;outline:none}
+.mine-setup input:focus{border-color:var(--accent)}
+.btn-sm{padding:7px 16px;border-radius:9px;border:none;background:var(--accent2);color:#fff;font-size:.82rem;font-weight:500;cursor:pointer;transition:background .2s;font-family:'Inter',sans-serif}
+.btn-sm:hover{background:#6d28d9}
+.btn-sm.green{background:#16a34a}
+.btn-sm.green:hover{background:#15803d}
+.btn-sm.red{background:#b91c1c}
+.btn-sm.red:hover{background:#991b1b}
+#mine-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:1rem 0}
+.mine-tile{aspect-ratio:1;border-radius:8px;background:var(--glass2);border:0.5px solid var(--border2);cursor:pointer;font-size:.85rem;font-weight:600;transition:background .15s,transform .1s;display:flex;align-items:center;justify-content:center}
+.mine-tile:hover:not(.revealed){background:rgba(167,139,250,0.15);border-color:var(--accent);transform:scale(1.05)}
+.mine-tile.revealed.safe{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:var(--green)}
+.mine-tile.revealed.bomb{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.4);color:var(--red)}
+.mine-tile.revealed.bomb.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.mine-info{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);margin-bottom:.5rem}
+.mine-info span{color:var(--text);font-weight:500}
+.mine-multiplier{font-size:1.1rem;font-weight:700;color:var(--gold);text-align:center;margin:.5rem 0}
+.mine-result{text-align:center;padding:.75rem;border-radius:10px;margin-top:.75rem;font-weight:500;display:none}
+.mine-result.win{background:rgba(34,197,94,.1);border:0.5px solid rgba(34,197,94,.3);color:var(--green)}
+.mine-result.lose{background:rgba(239,68,68,.1);border:0.5px solid rgba(239,68,68,.3);color:var(--red)}
+
+/* coinflip */
+.coin-area{display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:1rem 0}
+.coin{width:90px;height:90px;border-radius:50%;background:var(--glass2);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:2.5rem;transition:transform .6s}
+.coin.flip{animation:coinflip .8s ease-in-out}
+@keyframes coinflip{0%{transform:rotateY(0)}50%{transform:rotateY(900deg)}100%{transform:rotateY(1800deg)}}
+.coin-btns{display:flex;gap:.75rem}
+.coin-result{font-size:1rem;font-weight:600;min-height:1.5rem;text-align:center}
+
+/* word guess */
+.word-display{display:flex;gap:8px;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+.word-letter{width:36px;height:42px;border-radius:8px;background:var(--glass2);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.word-letter.correct{background:rgba(34,197,94,.2);border-color:rgba(34,197,94,.5);color:var(--green)}
+.word-letter.wrong{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.3)}
+.word-hint{font-size:.8rem;color:var(--muted);text-align:center;margin-bottom:.75rem}
+.word-input-row{display:flex;gap:.5rem}
+.word-input-row input{flex:1;background:var(--glass2);border:0.5px solid var(--border2);border-radius:9px;padding:9px 12px;color:var(--text);font-size:.9rem;outline:none;text-transform:uppercase;font-family:'Inter',sans-serif}
+.word-input-row input:focus{border-color:var(--accent)}
+.used-letters{display:flex;flex-wrap:wrap;gap:5px;margin:.75rem 0}
+.used-letter{padding:3px 8px;border-radius:6px;font-size:.75rem;background:var(--glass2);color:var(--muted)}
+.used-letter.miss{background:rgba(239,68,68,.15);color:#f87171}
+.hearts{font-size:1.1rem;letter-spacing:2px;text-align:center;margin:.5rem 0}
+
+/* dice */
+.dice-area{display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:.75rem 0}
+.dice-display{display:flex;gap:1rem}
+.die{width:70px;height:70px;background:var(--glass2);border:0.5px solid var(--border2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:transform .3s}
+.die.rolling{animation:diceroll .6s ease-in-out}
+@keyframes diceroll{0%,100%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}}
+.dice-bet-row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.dice-bet-row label{font-size:.82rem;color:var(--muted)}
+.dice-bet-row select{background:var(--glass2);border:0.5px solid var(--border2);border-radius:8px;padding:7px 10px;color:var(--text);font-size:.85rem;outline:none;cursor:pointer}
+.dice-result{font-size:.95rem;font-weight:600;min-height:1.5rem;text-align:center}
+
+/* ── LEADERBOARD ── */
+.lb-table{width:100%;border-collapse:collapse}
+.lb-table th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem .75rem;text-align:left;border-bottom:0.5px solid var(--border)}
+.lb-table td{padding:.65rem .75rem;font-size:.88rem;border-bottom:0.5px solid rgba(255,255,255,0.04)}
+.lb-table tr:last-child td{border-bottom:none}
+.lb-rank{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--muted);width:32px}
+.lb-rank.gold{color:var(--gold)}
+.lb-rank.silver{color:#94a3b8}
+.lb-rank.bronze{color:#b45309}
+.lb-pts-cell{color:var(--accent);font-weight:600}
+
+/* cashout */
+.cashout-box{text-align:center;padding:1.5rem}
+.cashout-pts{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;color:var(--gold);line-height:1}
+.cashout-sub{font-size:.82rem;color:var(--muted);margin:.5rem 0 1.5rem}
+.cashout-threshold{font-size:.8rem;color:var(--muted);margin-top:1rem}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#16a34a;color:#fff;padding:12px 28px;border-radius:100px;text-decoration:none;font-weight:500;font-size:.95rem;transition:background .2s,transform .15s}
+.wa-btn:hover{background:#15803d;transform:translateY(-2px)}
+.wa-btn svg{width:18px;height:18px;fill:#fff}
+.locked-cashout{text-align:center;padding:1rem;color:var(--muted);font-size:.88rem}
+.locked-cashout .need{color:var(--gold);font-weight:600}
+
+/* ── ADMIN ── */
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.5rem .75rem;text-align:left;border-bottom:0.5px solid var(--border)}
+.admin-table td{padding:.6rem .75rem;font-size:.85rem;border-bottom:0.5px solid rgba(255,255,255,0.04);vertical-align:middle}
+.admin-table tr:last-child td{border-bottom:none}
+.pts-input{width:80px;background:var(--glass2);border:0.5px solid var(--border2);border-radius:7px;padding:5px 8px;color:var(--text);font-size:.82rem;outline:none;text-align:center}
+.pts-input:focus{border-color:var(--accent)}
+.badge{display:inline-block;padding:2px 8px;border-radius:100px;font-size:.7rem;font-weight:500}
+.badge.member{background:rgba(167,139,250,.15);color:var(--accent)}
+.badge.admin{background:rgba(245,158,11,.15);color:var(--gold)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#1e1b4b;border:0.5px solid var(--accent);border-radius:100px;padding:10px 20px;font-size:.85rem;color:var(--text);z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+
+/* ── PROGRESS BAR ── */
+.xp-bar-wrap{background:rgba(255,255,255,0.06);border-radius:100px;height:6px;margin:.5rem 0}
+.xp-bar{height:6px;border-radius:100px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .5s ease}
+
+@media(max-width:520px){
+  .stat-row{grid-template-columns:repeat(3,1fr)}
+  .games-grid{grid-template-columns:repeat(2,1fr)}
+  nav{flex-wrap:wrap;gap:.5rem}
+  .nav-tabs{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- ══════════ LOGIN PAGE ══════════ -->
+<div id="login-page" class="page active">
+  <div class="login-box">
+    <span class="login-crown">👑</span>
+    <h1>_ØALYA's EMPIRE</h1>
+    <p>Enter your password to access the empire</p>
+
+    <div id="pw-step">
+      <input type="password" id="pw-input" placeholder="Enter password" autocomplete="off">
+      <button class="btn" onclick="checkPassword()">Enter</button>
+      <p class="login-err" id="login-err">Wrong password. Try again.</p>
+    </div>
+
+    <div class="name-step" id="name-step">
+      <input type="text" id="name-input" placeholder="Enter your display name" maxlength="20">
+      <button class="btn" onclick="submitName()">Let's go 🎮</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MEMBER PAGE ══════════ -->
+<div id="member-page" class="page">
+  <nav>
+    <div class="nav-brand">👑 EMPIRE</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('games')">Games</button>
+      <button class="tab-btn" onclick="showTab('leaderboard')">Leaderboard</button>
+      <button class="tab-btn" onclick="showTab('cashout')">Cashout</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-pts">Points: <span id="member-pts-display">0</span></div>
+      <span class="nav-logout" onclick="logout()">logout</span>
+    </div>
+  </nav>
+
+  <div class="content">
+
+    <!-- GAMES TAB -->
+    <div class="tab-panel active" id="tab-games">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-val" id="pts-big">0</div>
+          <div class="stat-lbl">Your Points</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="games-played">0</div>
+          <div class="stat-lbl">Games Played</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val" id="win-streak">0</div>
+          <div class="stat-lbl">Win Streak</div>
+        </div>
+      </div>
+
+      <div class="xp-bar-wrap"><div class="xp-bar" id="xp-bar" style="width:0%"></div></div>
+      <p style="font-size:.72rem;color:var(--muted);margin-bottom:1.25rem" id="xp-label">0 / 500 pts to cashout</p>
+
+      <p class="section-title">Choose a game</p>
+      <div class="games-grid">
+        <div class="game-card" onclick="openMinesweeper()">
+          <div class="game-icon">💣</div>
+          <div class="game-name">Minesweeper</div>
+          <div class="game-pts">Up to ×10 pts</div>
+        </div>
+        <div class="game-card" onclick="openCoinflip()">
+          <div class="game-icon">🪙</div>
+          <div class="game-name">Coin Flip</div>
+          <div class="game-pts">Double or nothing</div>
+        </div>
+        <div class="game-card" onclick="openWordGuess()">
+          <div class="game-icon">🔤</div>
+          <div class="game-name">Word Guess</div>
+          <div class="game-pts">+30 pts per win</div>
+        </div>
+        <div class="game-card" onclick="openDice()">
+          <div class="game-icon">🎲</div>
+          <div class="game-name">High-Low Dice</div>
+          <div class="game-pts">+25 pts per win</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>How points work</h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem;font-size:.85rem;color:var(--muted)">
+          <div>💣 <strong style="color:var(--text)">Minesweeper</strong> — earn 10 pts per safe tile revealed. Multiplier grows the more you clear. Cash out anytime before hitting a bomb.</div>
+          <div>🪙 <strong style="color:var(--text)">Coin Flip</strong> — bet 20 pts. Win = double. Lose = nothing.</div>
+          <div>🔤 <strong style="color:var(--text)">Word Guess</strong> — guess the hidden word in 6 tries. Win = +30 pts.</div>
+          <div>🎲 <strong style="color:var(--text)">High-Low Dice</strong> — pick High or Low before the roll. Win = +25 pts.</div>
+          <div style="margin-top:.25rem;color:var(--accent)">500 pts minimum to request cashout via WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEADERBOARD TAB -->
+    <div class="tab-panel" id="tab-leaderboard">
+      <p class="section-title">Leaderboard</p>
+      <div class="card">
+        <table class="lb-table">
+          <thead><tr><th>#</th><th>Player</th><th>Points</th><th>Games</th></tr></thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CASHOUT TAB -->
+    <div class="tab-panel" id="tab-cashout">
+      <p class="section-title">Cashout</p>
+      <div class="card">
+        <div id="cashout-locked" class="locked-cashout">
+          <div style="font-size:2rem;margin-bottom:.75rem">🔒</div>
+          <p>You need <span class="need" id="need-pts">500</span> points to cashout.</p>
+          <p style="margin-top:.5rem">Keep playing to unlock!</p>
+        </div>
+        <div id="cashout-ready" class="cashout-box" style="display:none">
+          <div style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem">Your balance</div>
+          <div class="cashout-pts" id="cashout-pts-display">0</div>
+          <div class="cashout-sub">Click below to DM the admin on WhatsApp.<br>Send your name + point balance in the message.</div>
+          <a id="wa-cashout-link" class="wa-btn" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.541 4.064 1.487 5.779L0 24l6.396-1.676A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.651-.502-5.178-1.381l-.37-.22-3.797.995.998-3.72-.242-.382A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            Request cashout on WhatsApp
+          </a>
+          <p class="cashout-threshold">After sending, wait for admin confirmation before your points are reset.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN PAGE ══════════ -->
+<div id="admin-page" class="page">
+  <nav>
+    <div class="nav-brand">👑 EMPIRE <span style="font-size:.7rem;color:var(--gold);margin-left:6px">ADMIN</span></div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showAdminTab('overview')">Overview</button>
+      <button class="tab-btn" onclick="showAdminTab('players')">Players</button>
+      <button class="tab-btn" onclick="showAdminTab('cashouts')">Cashouts</button>
+    </div>
+    <span class="nav-logout" onclick="logout()">logout</span>
+  </nav>
+
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="tab-panel active" id="atab-overview">
+      <p class="section-title">Dashboard</p>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-val" id="a-total-players">0</div><div class="stat-lbl">Total Players</div></div>
+        <div class="stat-card"><div class="stat-val" id="a-total-pts">0</div><div class="stat-lbl">Points in Circulation</div></div>
+        <div class="stat-card"><div class="stat-val" id="a-pending">0</div><div class="stat-lbl">Pending Cashouts</div></div>
+      </div>
+      <div class="card">
+        <h3>Top 5 players</h3>
+        <table class="lb-table">
+          <thead><tr><th>#</th><th>Player</th><th>Points</th></tr></thead>
+          <tbody id="a-top5"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PLAYERS -->
+    <div class="tab-panel" id="atab-players">
+      <p class="section-title">All players</p>
+      <div class="card">
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Points</th><th>Games</th><th>Adjust pts</th><th></th></tr></thead>
+          <tbody id="admin-players-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CASHOUTS -->
+    <div class="tab-panel" id="atab-cashouts">
+      <p class="section-title">Cashout requests</p>
+      <div id="cashout-requests-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- MINESWEEPER -->
+<div id="minesweeper-modal">
+  <div class="modal-box">
+    <h2>💣 Minesweeper <button class="modal-close" onclick="closeModal('minesweeper-modal')">✕</button></h2>
+    <div id="mine-setup-area">
+      <div class="mine-setup">
+        <label>Bombs (1–20):</label>
+        <input type="number" id="bomb-count" min="1" max="20" value="5">
+        <button class="btn-sm" onclick="startMine()">Start game</button>
+      </div>
+      <p style="font-size:.78rem;color:var(--muted)">More bombs = higher multiplier. Each safe tile = 10 pts × multiplier. Cash out before you hit a bomb!</p>
+    </div>
+    <div id="mine-game-area" style="display:none">
+      <div class="mine-info">
+        <span>Bombs hidden: <span id="mine-bomb-count">0</span></span>
+        <span>Safe revealed: <span id="mine-safe-count">0</span></span>
+        <span>Multiplier: <span id="mine-multi">1.0×</span></span>
+      </div>
+      <div id="mine-grid"></div>
+      <div class="mine-multiplier" id="mine-potential">Potential: 0 pts</div>
+      <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn-sm green" id="mine-cashout-btn" onclick="mineCashout()">Cash out</button>
+        <button class="btn-sm red" onclick="resetMine()">Restart</button>
+      </div>
+      <div class="mine-result" id="mine-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- COIN FLIP -->
+<div id="coinflip-modal">
+  <div class="modal-box">
+    <h2>🪙 Coin Flip <button class="modal-close" onclick="closeModal('coinflip-modal')">✕</button></h2>
+    <div class="coin-area">
+      <div style="font-size:.82rem;color:var(--muted)">Bet 20 points — pick heads or tails</div>
+      <div class="coin" id="coin-face">🪙</div>
+      <div class="coin-btns">
+        <button class="btn-sm" onclick="flipCoin('heads')">Heads</button>
+        <button class="btn-sm" onclick="flipCoin('tails')">Tails</button>
+      </div>
+      <div class="coin-result" id="coin-result"></div>
+      <div style="font-size:.78rem;color:var(--muted)">Your points: <span id="coin-pts-display" style="color:var(--gold);font-weight:600">0</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORD GUESS -->
+<div id="wordguess-modal">
+  <div class="modal-box">
+    <h2>🔤 Word Guess <button class="modal-close" onclick="closeModal('wordguess-modal')">✕</button></h2>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:.75rem" id="wg-hint"></div>
+    <div class="hearts" id="wg-hearts">❤️❤️❤️❤️❤️❤️</div>
+    <div class="word-display" id="wg-display"></div>
+    <div class="word-input-row" id="wg-input-row">
+      <input type="text" id="wg-input" maxlength="1" placeholder="Letter" autocomplete="off">
+      <button class="btn-sm" onclick="guessLetter()">Guess</button>
+    </div>
+    <div class="used-letters" id="wg-used"></div>
+    <div id="wg-result" style="text-align:center;font-weight:600;margin-top:.75rem;font-size:.9rem"></div>
+    <button class="btn-sm" onclick="startWordGuess()" style="display:block;margin:.75rem auto 0">New word</button>
+  </div>
+</div>
+
+<!-- DICE -->
+<div id="dice-modal">
+  <div class="modal-box">
+    <h2>🎲 High-Low Dice <button class="modal-close" onclick="closeModal('dice-modal')">✕</button></h2>
+    <div class="dice-area">
+      <div style="font-size:.82rem;color:var(--muted)">Two dice are rolled. Pick if the total will be High (8+) or Low (7 or under).</div>
+      <div class="dice-display">
+        <div class="die" id="die1">🎲</div>
+        <div class="die" id="die2">🎲</div>
+      </div>
+      <div class="dice-bet-row">
+        <label>Your pick:</label>
+        <select id="dice-pick">
+          <option value="high">High (8+)</option>
+          <option value="low">Low (7 or under)</option>
+        </select>
+        <button class="btn-sm" onclick="rollDice()">Roll (+25 pts)</button>
+      </div>
+      <div class="dice-result" id="dice-result"></div>
+      <div style="font-size:.78rem;color:var(--muted)">Your points: <span id="dice-pts-display" style="color:var(--gold);font-weight:600">0</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── STATE ──
+const MEMBER_PW = 'empire2025';
+const ADMIN_PW = 'alya@dmin';
+const CASHOUT_MIN = 500;
+const WA_NUMBER = '2348123534689';
+
+let state = {
+  role: null,
+  name: '',
+  points: 0,
+  gamesPlayed: 0,
+  winStreak: 0
+};
+
+// leaderboard stored in localStorage
+function getPlayers() {
+  return JSON.parse(localStorage.getItem('empire_players') || '[]');
+}
+function savePlayers(p) {
+  localStorage.setItem('empire_players', JSON.stringify(p));
+}
+function getCashouts() {
+  return JSON.parse(localStorage.getItem('empire_cashouts') || '[]');
+}
+function saveCashouts(c) {
+  localStorage.setItem('empire_cashouts', JSON.stringify(c));
+}
+
+function upsertPlayer(name, pts, games) {
+  let players = getPlayers();
+  const idx = players.findIndex(p => p.name === name);
+  if (idx >= 0) {
+    players[idx].points = pts;
+    players[idx].games = games;
+  } else {
+    players.push({ name, points: pts, games });
+  }
+  savePlayers(players);
+}
+
+// ── LOGIN ──
+function checkPassword() {
+  const pw = document.getElementById('pw-input').value.trim();
+  const err = document.getElementById('login-err');
+  if (pw === MEMBER_PW) {
+    state.role = 'member';
+    document.getElementById('pw-step').style.display = 'none';
+    document.getElementById('name-step').style.display = 'block';
+    err.style.display = 'none';
+  } else if (pw === ADMIN_PW) {
+    state.role = 'admin';
+    showPage('admin-page');
+    renderAdmin();
+  } else {
+    err.style.display = 'block';
+  }
+}
+
+document.getElementById('pw-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
+
+function submitName() {
+  const n = document.getElementById('name-input').value.trim();
+  if (!n) return;
+  state.name = n;
+  // load saved pts if player exists
+  const players = getPlayers();
+  const existing = players.find(p => p.name === n);
+  if (existing) {
+    state.points = existing.points;
+    state.gamesPlayed = existing.games || 0;
+  }
+  showPage('member-page');
+  updateMemberUI();
+  renderLeaderboard();
+}
+
+document.getElementById('name-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitName(); });
+
+function logout() {
+  upsertPlayer(state.name, state.points, state.gamesPlayed);
+  state = { role: null, name: '', points: 0, gamesPlayed: 0, winStreak: 0 };
+  document.getElementById('pw-input').value = '';
+  document.getElementById('name-input').value = '';
+  document.getElementById('pw-step').style.display = 'block';
+  document.getElementById('name-step').style.display = 'none';
+  showPage('login-page');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// ── TABS ──
+function showTab(name) {
+  document.querySelectorAll('#member-page .tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#member-page .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  if (name === 'leaderboard') renderLeaderboard();
+  if (name === 'cashout') renderCashout();
+}
+
+function showAdminTab(name) {
+  document.querySelectorAll('#admin-page .tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#admin-page .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('atab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  renderAdmin();
+}
+
+// ── MEMBER UI ──
+function updateMemberUI() {
+  document.getElementById('member-pts-display').textContent = state.points;
+  document.getElementById('pts-big').textContent = state.points;
+  document.getElementById('games-played').textContent = state.gamesPlayed;
+  document.getElementById('win-streak').textContent = state.winStreak;
+  const pct = Math.min((state.points / CASHOUT_MIN) * 100, 100);
+  document.getElementById('xp-bar').style.width = pct + '%';
+  document.getElementById('xp-label').textContent = state.points + ' / ' + CASHOUT_MIN + ' pts to cashout';
+  upsertPlayer(state.name, state.points, state.gamesPlayed);
+}
+
+function addPoints(pts) {
+  state.points += pts;
+  state.gamesPlayed++;
+  updateMemberUI();
+}
+
+// ── LEADERBOARD ──
+function renderLeaderboard() {
+  const players = getPlayers().sort((a, b) => b.points - a.points);
+  const body = document.getElementById('lb-body');
+  const ranks = ['gold', 'silver', 'bronze'];
+  body.innerHTML = players.length === 0
+    ? '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:1.5rem">No players yet. Be the first!</td></tr>'
+    : players.map((p, i) => `
+      <tr>
+        <td class="lb-rank ${ranks[i] || ''}">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+        <td>${p.name}${p.name === state.name ? ' <span style="color:var(--accent);font-size:.72rem">(you)</span>' : ''}</td>
+        <td class="lb-pts-cell">${p.points}</td>
+        <td style="color:var(--muted)">${p.games || 0}</td>
+      </tr>`).join('');
+}
+
+// ── CASHOUT ──
+function renderCashout() {
+  document.getElementById('cashout-pts-display').textContent = state.points;
+  if (state.points >= CASHOUT_MIN) {
+    document.getElementById('cashout-locked').style.display = 'none';
+    document.getElementById('cashout-ready').style.display = 'block';
+    const msg = encodeURIComponent(`Hi! I'm ${state.name} from _ØALYA's EMPIRE. I'd like to cashout my ${state.points} points 🎮`);
+    document.getElementById('wa-cashout-link').href = `https://wa.me/${WA_NUMBER}?text=${msg}`;
+    // log cashout request
+    const cashouts = getCashouts();
+    const exists = cashouts.find(c => c.name === state.name && c.status === 'pending');
+    if (!exists) {
+      cashouts.push({ name: state.name, points: state.points, time: new Date().toLocaleString(), status: 'pending' });
+      saveCashouts(cashouts);
+    }
+  } else {
+    document.getElementById('cashout-locked').style.display = 'block';
+    document.getElementById('cashout-ready').style.display = 'none';
+    document.getElementById('need-pts').textContent = CASHOUT_MIN - state.points;
+  }
+}
+
+// ── ADMIN ──
+function renderAdmin() {
+  const players = getPlayers().sort((a, b) => b.points - a.points);
+  const cashouts = getCashouts();
+  const pending = cashouts.filter(c => c.status === 'pending').length;
+
+  document.getElementById('a-total-players').textContent = players.length;
+  document.getElementById('a-total-pts').textContent = players.reduce((s, p) => s + p.points, 0);
+  document.getElementById('a-pending').textContent = pending;
+
+  // top 5
+  document.getElementById('a-top5').innerHTML = players.slice(0, 5).map((p, i) =>
+    `<tr><td class="lb-rank">${i + 1}</td><td>${p.name}</td><td class="lb-pts-cell">${p.points}</td></tr>`
+  ).join('') || '<tr><td colspan="3" style="color:var(--muted);padding:1rem;text-align:center">No players yet</td></tr>';
+
+  // all players
+  document.getElementById('admin-players-body').innerHTML = players.map(p =>
+    `<tr>
+      <td>${p.name}</td>
+      <td class="lb-pts-cell">${p.points}</td>
+      <td style="color:var(--muted)">${p.games || 0}</td>
+      <td><input class="pts-input" type="number" value="${p.points}" id="adj-${p.name.replace(/\s/g,'_')}"></td>
+      <td>
+        <button class="btn-sm" onclick="adjustPoints('${p.name}')">Save</button>
+        <button class="btn-sm red" onclick="deletePlayer('${p.name}')" style="margin-left:4px">Delete</button>
+      </td>
+    </tr>`
+  ).join('') || '<tr><td colspan="5" style="color:var(--muted);padding:1rem;text-align:center">No players yet</td></tr>';
+
+  // cashout requests
+  const cashoutList = document.getElementById('cashout-requests-list');
+  if (cashouts.length === 0) {
+    cashoutList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);padding:2rem">No cashout requests yet.</div>';
+  } else {
+    cashoutList.innerHTML = cashouts.map((c, i) => `
+      <div class="card" style="margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+        <div>
+          <div style="font-weight:600">${c.name}</div>
+          <div style="font-size:.78rem;color:var(--muted)">${c.time}</div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:var(--gold)">${c.points} pts</div>
+        <div style="display:flex;gap:.5rem;align-items:center">
+          <span class="badge ${c.status === 'pending' ? 'member' : 'admin'}">${c.status}</span>
+          ${c.status === 'pending' ? `<button class="btn-sm green" onclick="approveCashout(${i})">Approve & reset</button>` : ''}
+        </div>
+      </div>`).join('');
+  }
+}
+
+function adjustPoints(name) {
+  const key = name.replace(/\s/g, '_');
+  const val = parseInt(document.getElementById('adj-' + key).value) || 0;
+  let players = getPlayers();
+  const idx = players.findIndex(p => p.name === name);
+  if (idx >= 0) { players[idx].points = val; savePlayers(players); }
+  showToast('Points updated for ' + name);
+  renderAdmin();
+}
+
+function deletePlayer(name) {
+  let players = getPlayers().filter(p => p.name !== name);
+  savePlayers(players);
+  showToast(name + ' removed.');
+  renderAdmin();
+}
+
+function approveCashout(i) {
+  let cashouts = getCashouts();
+  cashouts[i].status = 'approved';
+  saveCashouts(cashouts);
+  // reset player points
+  let players = getPlayers();
+  const idx = players.findIndex(p => p.name === cashouts[i].name);
+  if (idx >= 0) { players[idx].points = 0; savePlayers(players); }
+  showToast('Cashout approved, points reset.');
+  renderAdmin();
+}
+
+// ── MODALS ──
+function openMinesweeper() { document.getElementById('minesweeper-modal').classList.add('open'); resetMine(); }
+function openCoinflip() {
+  document.getElementById('coinflip-modal').classList.add('open');
+  document.getElementById('coin-pts-display').textContent = state.points;
+  document.getElementById('coin-result').textContent = '';
+  document.getElementById('coin-face').textContent = '🪙';
+}
+function openWordGuess() { document.getElementById('wordguess-modal').classList.add('open'); startWordGuess(); }
+function openDice() {
+  document.getElementById('dice-modal').classList.add('open');
+  document.getElementById('dice-pts-display').textContent = state.points;
+  document.getElementById('dice-result').textContent = '';
+  document.getElementById('die1').textContent = '🎲';
+  document.getElementById('die2').textContent = '🎲';
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// close on backdrop click
+['minesweeper-modal','coinflip-modal','wordguess-modal','dice-modal'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) closeModal(id);
+  });
+});
+
+// ── MINESWEEPER ──
+let mineState = { bombs: [], revealed: [], safe: 0, gameOver: false, started: false };
+
+function startMine() {
+  const bombs = Math.min(Math.max(parseInt(document.getElementById('bomb-count').value) || 5, 1), 20);
+  const totalTiles = 25;
+  let bombSet = new Set();
+  while (bombSet.size < bombs) bombSet.add(Math.floor(Math.random() * totalTiles));
+  mineState = { bombs: [...bombSet], revealed: [], safe: 0, gameOver: false, started: true, bombCount: bombs };
+  document.getElementById('mine-setup-area').style.display = 'none';
+  document.getElementById('mine-game-area').style.display = 'block';
+  document.getElementById('mine-result').style.display = 'none';
+  document.getElementById('mine-bomb-count').textContent = bombs;
+  document.getElementById('mine-safe-count').textContent = 0;
+  renderMineGrid();
+  updateMineInfo();
+}
+
+function resetMine() {
+  document.getElementById('mine-setup-area').style.display = 'block';
+  document.getElementById('mine-game-area').style.display = 'none';
+  mineState = { bombs: [], revealed: [], safe: 0, gameOver: false, started: false };
+}
+
+const ROWS = ['A','B','C','D','E'];
+
+function renderMineGrid() {
+  const grid = document.getElementById('mine-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 25; i++) {
+    const tile = document.createElement('div');
+    tile.className = 'mine-tile';
+    const row = ROWS[Math.floor(i / 5)];
+    const col = (i % 5) + 1;
+    tile.textContent = row + col;
+    tile.dataset.idx = i;
+    if (!mineState.gameOver) tile.onclick = () => revealTile(i);
+    if (mineState.revealed.includes(i)) {
+      tile.classList.add('revealed');
+      tile.classList.add(mineState.bombs.includes(i) ? 'bomb' : 'safe');
+      tile.textContent = mineState.bombs.includes(i) ? '💥' : '✓';
+    }
+    grid.appendChild(tile);
+  }
+}
+
+function getMultiplier(bombs, safe) {
+  const base = 1 + (bombs / 25) * 2;
+  return Math.max(1, +(base + safe * 0.15 * base).toFixed(2));
+}
+
+function updateMineInfo() {
+  const multi = getMultiplier(mineState.bombCount, mineState.safe);
+  const potential = Math.round(mineState.safe * 10 * multi);
+  document.getElementById('mine-multi').textContent = multi + '×';
+  document.getElementById('mine-potential').textContent = 'Cash out now: ' + potential + ' pts';
+  document.getElementById('mine-safe-count').textContent = mineState.safe;
+}
+
+function revealTile(idx) {
+  if (mineState.gameOver || mineState.revealed.includes(idx)) return;
+  mineState.revealed.push(idx);
+  if (mineState.bombs.includes(idx)) {
+    mineState.gameOver = true;
+    // reveal all bombs
+    mineState.bombs.forEach(b => { if (!mineState.revealed.includes(b)) mineState.revealed.push(b); });
+    renderMineGrid();
+    const result = document.getElementById('mine-result');
+    result.textContent = '💥 Boom! You hit a bomb. No points this round.';
+    result.className = 'mine-result lose';
+    result.style.display = 'block';
+    state.winStreak = 0;
+    updateMemberUI();
+    showToast('💥 Better luck next time!');
+  } else {
+    mineState.safe++;
+    renderMineGrid();
+    updateMineInfo();
+    const safeTiles = 25 - mineState.bombCount;
+    if (mineState.safe >= safeTiles) {
+      mineCashout();
+    }
+  }
+}
+
+function mineCashout() {
+  if (mineState.safe === 0) { showToast('Reveal at least one tile first!'); return; }
+  const multi = getMultiplier(mineState.bombCount, mineState.safe);
+  const earned = Math.round(mineState.safe * 10 * multi);
+  mineState.gameOver = true;
+  addPoints(earned);
+  state.winStreak++;
+  updateMemberUI();
+  renderMineGrid();
+  const result = document.getElementById('mine-result');
+  result.textContent = `✅ Cashed out! You earned ${earned} pts (×${multi} multiplier, ${mineState.safe} safe tiles)`;
+  result.className = 'mine-result win';
+  result.style.display = 'block';
+  showToast(`+${earned} points earned! 💣`);
+}
+
+// ── COIN FLIP ──
+let coinFlipping = false;
+function flipCoin(pick) {
+  if (coinFlipping) return;
+  if (state.points < 20) { showToast('Need at least 20 pts to flip!'); return; }
+  coinFlipping = true;
+  document.getElementById('coin-result').textContent = '...';
+  const coin = document.getElementById('coin-face');
+  coin.classList.add('flip');
+  setTimeout(() => {
+    const result = Math.random() < 0.5 ? 'heads' : 'tails';
+    coin.classList.remove('flip');
+    coin.textContent = result === 'heads' ? '🌕' : '⚫';
+    const won = result === pick;
+    if (won) {
+      addPoints(20);
+      state.winStreak++;
+      document.getElementById('coin-result').textContent = `${result.toUpperCase()}! You win +20 pts 🎉`;
+      document.getElementById('coin-result').style.color = 'var(--green)';
+      showToast('+20 points!');
+    } else {
+      state.points = Math.max(0, state.points - 20);
+      state.winStreak = 0;
+      state.gamesPlayed++;
+      updateMemberUI();
+      document.getElementById('coin-result').textContent = `${result.toUpperCase()}! You lose 20 pts 😬`;
+      document.getElementById('coin-result').style.color = 'var(--red)';
+    }
+    document.getElementById('coin-pts-display').textContent = state.points;
+    coinFlipping = false;
+  }, 900);
+}
+
+// ── WORD GUESS ──
+const wordBank = [
+  {word:'ANIME',hint:'Japanese animation'},
+  {word:'GUILD',hint:'A group of skilled players'},
+  {word:'QUEST',hint:'A mission or challenge'},
+  {word:'CROWN',hint:'Symbol of the empire'},
+  {word:'BLADE',hint:'A sharp weapon'},
+  {word:'STORM',hint:'Wild weather'},
+  {word:'NEXUS',hint:'A connection point'},
+  {word:'GRIND',hint:'Playing hard for rewards'},
+  {word:'VAULT',hint:'Where treasure is kept'},
+  {word:'REALM',hint:'A kingdom or domain'},
+];
+
+let wgState = { word:'', hint:'', guessed:[], lives:6, gameOver:false };
+
+function startWordGuess() {
+  const pick = wordBank[Math.floor(Math.random() * wordBank.length)];
+  wgState = { word: pick.word, hint: pick.hint, guessed: [], lives: 6, gameOver: false };
+  document.getElementById('wg-hint').textContent = 'Hint: ' + pick.hint;
+  document.getElementById('wg-result').textContent = '';
+  document.getElementById('wg-input').value = '';
+  document.getElementById('wg-input-row').style.display = 'flex';
+  renderWordGuess();
+}
+
+function renderWordGuess() {
+  const display = document.getElementById('wg-display');
+  display.innerHTML = wgState.word.split('').map(l =>
+    `<div class="word-letter ${wgState.guessed.includes(l) ? 'correct' : ''}">${wgState.guessed.includes(l) ? l : '_'}</div>`
+  ).join('');
+  const hearts = '❤️'.repeat(wgState.lives) + '🖤'.repeat(6 - wgState.lives);
+  document.getElementById('wg-hearts').textContent = hearts;
+  const wrongGuesses = wgState.guessed.filter(l => !wgState.word.includes(l));
+  document.getElementById('wg-used').innerHTML = wgState.guessed.map(l =>
+    `<span class="used-letter ${wrongGuesses.includes(l) ? 'miss' : ''}">${l}</span>`
+  ).join('');
+}
+
+function guessLetter() {
+  const input = document.getElementById('wg-input');
+  const letter = input.value.toUpperCase().trim();
+  input.value = '';
+  if (!letter || wgState.gameOver || wgState.guessed.includes(letter)) return;
+  wgState.guessed.push(letter);
+  if (!wgState.word.includes(letter)) wgState.lives--;
+  renderWordGuess();
+  const won = wgState.word.split('').every(l => wgState.guessed.includes(l));
+  if (won) {
+    wgState.gameOver = true;
+    addPoints(30);
+    state.winStreak++;
+    document.getElementById('wg-result').textContent = '🎉 Correct! +30 points!';
+    document.getElementById('wg-result').style.color = 'var(--green)';
+    document.getElementById('wg-input-row').style.display = 'none';
+    showToast('+30 points!');
+  } else if (wgState.lives <= 0) {
+    wgState.gameOver = true;
+    state.winStreak = 0;
+    state.gamesPlayed++;
+    updateMemberUI();
+    document.getElementById('wg-result').textContent = `💀 Out of lives! The word was ${wgState.word}`;
+    document.getElementById('wg-result').style.color = 'var(--red)';
+    document.getElementById('wg-input-row').style.display = 'none';
+  }
+}
+
+document.getElementById('wg-input').addEventListener('keydown', e => { if (e.key === 'Enter') guessLetter(); });
+
+// ── DICE ──
+const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+let diceRolling = false;
+
+function rollDice() {
+  if (diceRolling) return;
+  diceRolling = true;
+  const pick = document.getElementById('dice-pick').value;
+  document.getElementById('die1').textContent = '🎲';
+  document.getElementById('die2').textContent = '🎲';
+  document.getElementById('die1').classList.add('rolling');
+  document.getElementById('die2').classList.add('rolling');
+  document.getElementById('dice-result').textContent = '...';
+  setTimeout(() => {
+    const r1 = Math.floor(Math.random() * 6) + 1;
+    const r2 = Math.floor(Math.random() * 6) + 1;
+    const total = r1 + r2;
+    document.getElementById('die1').textContent = diceFaces[r1 - 1];
+    document.getElementById('die2').textContent = diceFaces[r2 - 1];
+    document.getElementById('die1').classList.remove('rolling');
+    document.getElementById('die2').classList.remove('rolling');
+    const isHigh = total >= 8;
+    const won = (pick === 'high' && isHigh) || (pick === 'low' && !isHigh);
+    if (won) {
+      addPoints(25);
+      state.winStreak++;
+      document.getElementById('dice-result').textContent = `${r1} + ${r2} = ${total} — ${isHigh ? 'High' : 'Low'}! You win +25 pts 🎉`;
+      document.getElementById('dice-result').style.color = 'var(--green)';
+      showToast('+25 points!');
+    } else {
+      state.winStreak = 0;
+      state.gamesPlayed++;
+      updateMemberUI();
+      document.getElementById('dice-result').textContent = `${r1} + ${r2} = ${total} — ${isHigh ? 'High' : 'Low'}! You lose this round.`;
+      document.getElementById('dice-result').style.color = 'var(--red)';
+    }
+    document.getElementById('dice-pts-display').textContent = state.points;
+    diceRolling = false;
+  }, 800);
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
